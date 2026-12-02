@@ -14,36 +14,36 @@ waymarks = "roygbv"
 def wayindex(waymark):
     return waymarks.index(waymark) + 1 # Convert letters to numeric equivalent
 
-
-
-
-def solve_1(inpt) -> int:
-    raw = inpt.readline()
-    input = [wayindex(wmrk) for wmrk in raw]
+def solve_1(raw, data = None) -> int:
+    # Data are waypoints already in numeric form
+    if data == None:
+        data = [wayindex(wmrk) for wmrk in raw]
     
-    c = len(input)
-    
+    c = len(waymarks)
     d = []
-    
     i_prev = 1
     
-    for i in input:
+    for i in data:
         if i - i_prev <= 0 :
-            d.append(c + (i - i_prev))
+            d.append((i - i_prev) + c)
         else:
             d.append(i - i_prev)
         
         i_prev = i
         
-    print(input)
-    print(d)
-    
     return sum(d)
 
 
 
-def solve_2(inpt) -> int:
-    return 0
+def solve_2(raw) -> int:
+    data = [wayindex(wmrk) for wmrk in raw]
+    order = [1, 6, 5, 4, 3, 2]
+    
+    
+    
+    ordered = sorted(data, key = lambda wp: order.index(wp))
+    
+    return solve_1(None, data=ordered)
 
 
 if __name__ == "__main__":

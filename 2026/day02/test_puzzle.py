@@ -14,7 +14,10 @@ def test_solve_1(data, expected):
 
 
 @pytest.mark.parametrize("data, expected", [
-    ("obbvb", 0),
+    ("rybryb", 32),
+    ("vrvbvg", 33),
+    ("roygbvroygbvroygbv", 103),
+    ("groovyyoyo", 55)  
 ])
 def test_solve_2(data, expected):
     assert solve_2(data) == expected
