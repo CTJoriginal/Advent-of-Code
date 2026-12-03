@@ -1,13 +1,9 @@
 import time
 import numpy as np
-import re
 from pprint import pprint
 from dataclasses import dataclass
 
 from pathlib import Path
-
-solution_1 = 0
-solution_2 = 0
 
 waymarks = "roygbv"
 
@@ -28,18 +24,14 @@ def solve_1(raw, data = None) -> int:
             d.append((i - i_prev) + c)
         else:
             d.append(i - i_prev)
-        
+                    
         i_prev = i
         
     return sum(d)
 
-
-
 def solve_2(raw) -> int:
     data = [wayindex(wmrk) for wmrk in raw]
     order = [1, 6, 5, 4, 3, 2]
-    
-    
     
     ordered = sorted(data, key = lambda wp: order.index(wp))
     

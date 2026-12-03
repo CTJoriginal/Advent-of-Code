@@ -1,4 +1,3 @@
-
 import pytest
 from .puzzle import solve_1, solve_2
 
@@ -21,3 +20,5 @@ def test_solve_1(data, expected):
 ])
 def test_solve_2(data, expected):
     assert solve_2(data) == expected
+    
+    
